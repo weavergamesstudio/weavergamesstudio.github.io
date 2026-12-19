@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/img/brand/knot-64.png">
+<!-- Set the theme before the first paint, so a dark-mode visitor never sees a white flash. -->
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/">
+      <span class="brand-mark"><img src="/assets/img/brand/knot-128.png" alt="" width="40" height="40"></span>
+      <span class="brand-name">{{ site.title }}</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/#games">Games</a>
+      <a href="/#updates">Updates</a>
+      <a href="/privacy/">Privacy</a>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{{ content }}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© {{ site.time | date: "%Y" }} {{ site.title }} · <a href="mailto:{{ site.contact }}">{{ site.contact }}</a></span>
+    <span class="footer-links">
+      {% for g in site.data.games %}{% if g.listed and g.privacy %}<a href="{{ g.privacy }}">{{ g.name }} privacy</a>{% endif %}{% endfor %}
+    </span>
+  </div>
+</footer>
+<script src="/assets/js/theme.js" defer></script>
+</body>
+</html>

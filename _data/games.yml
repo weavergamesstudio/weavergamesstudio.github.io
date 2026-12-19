@@ -1,0 +1,72 @@
+# One entry per game. Store links empty = "Coming soon" everywhere; fill one
+# and that store's badge replaces the banner. listed: false keeps a game off
+# the home page while its own pages stay reachable by URL.
+- slug: mahjong-retreat
+  name: Mahjong Retreat
+  listed: true
+  pitch: Calm, classic mahjong solitaire with tiles you can almost feel.
+  icon: /assets/games/mahjong-retreat/icon.jpg
+  video: /assets/games/mahjong-retreat/teaser.mp4
+  poster: /assets/games/mahjong-retreat/teaser-poster.jpg
+  screenshots:
+    - src: /assets/games/mahjong-retreat/shot-title.jpg
+      alt: The Mahjong Retreat title screen
+    - src: /assets/games/mahjong-retreat/shot-home.jpg
+      alt: The home screen
+    - src: /assets/games/mahjong-retreat/shot-chapters.jpg
+      alt: The chapters, from Garden to Turtle
+    - src: /assets/games/mahjong-retreat/shot-cyberpunk.jpg
+      alt: The Turtle in the Cyberpunk theme
+    - src: /assets/games/mahjong-retreat/shot-complete.jpg
+      alt: A level's results
+  features:
+    - Detailed 3D tiles
+    - Four chapters, from a 36-tile Garden to the classic 144-tile Turtle
+    - Every deal can be solved
+    - Unlimited undo
+    - A Daily Challenge
+    - Themes that restyle every tile, including Cyberpunk
+    - No ads, no account, no tracking
+  stores:
+    google_play:
+    app_store:
+  privacy: /mahjong-retreat/privacy/
+
+- slug: shard-horizon
+  name: Shard Horizon
+  listed: true
+  pitch: A top-down shooter where the screen fills with fire and you fly through it.
+  icon: /assets/games/shard-horizon/icon.jpg
+  video: /assets/games/shard-horizon/trailer.mp4
+  poster: /assets/games/shard-horizon/trailer-poster.jpg
+  screenshots:
+    - src: /assets/games/shard-horizon/shot-hangar.jpg
+      alt: The hangar, with the Lancer on the stand
+    - src: /assets/games/shard-horizon/shot-ships.jpg
+      alt: Choosing an airframe on the SHIPS screen
+    - src: /assets/games/shard-horizon/shot-action.jpg
+      alt: PURGE going off over Ashfall Ridge
+    - src: /assets/games/shard-horizon/shot-aegis.jpg
+      alt: AEGIS shielding the ship at sea
+    - src: /assets/games/shard-horizon/shot-boss.jpg
+      alt: The Obsidian Gunship, level 1's boss
+  features:
+    - Six airframes, each with its own role
+    - "Seven tacticals: Purge, Aegis, Overdrive, Gravity Well, Blink, Mend and Thor's Hammer"
+    - A hangar full of upgrades, rigs and Protocols
+    - Five worlds on planet one, each guarded by a boss
+    - "Three enemy races: Obsidian, Bio and Geode"
+    - No ads, no account, no tracking
+  stores:
+    google_play:
+    app_store:
+  privacy: /privacy/#shard-horizon
+
+- slug: stickfight
+  name: Stickfight
+  listed: false
+  pitch: A side-on stick-figure brawler with real frame data.
+  features: []
+  stores:
+    google_play:
+    app_store:

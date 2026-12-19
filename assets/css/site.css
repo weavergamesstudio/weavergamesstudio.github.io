@@ -1,0 +1,122 @@
+/* Weaver Games: the "Studio Journal" look (Bryan picked it 2026-12-19), in
+   light and dark. Dark follows the system unless the visitor picks one with
+   the header's toggle, which sets data-theme on <html>. */
+
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("/assets/fonts/space-grotesk-latin.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+
+:root {
+  --bg: #f7f6f3; --panel: #ffffff; --text: #1c1c22; --muted: #55555f; --faint: #6a6a74;
+  --rule: #e2e0da; --link: #0a6f8f; --link-hover: #a3228a;
+  --soon-bg: #fbe3f5; --soon-fg: #8a1a73; --out-bg: #dcefe3; --out-fg: #1d6b3c;
+  --cyan: #2bb7d9; --magenta: #d63fb5; --button-bg: #1c1c22; --button-fg: #f7f6f3;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e0e14; --panel: #17171f; --text: #ececf2; --muted: #b3b3c0; --faint: #9a9aa8;
+    --rule: #2a2a36; --link: #5fd6f5; --link-hover: #ff8fe6;
+    --soon-bg: #3a1634; --soon-fg: #ffb3ee; --out-bg: #143323; --out-fg: #8fe0b0;
+    --cyan: #4fdcff; --magenta: #ff5fe0; --button-bg: #ececf2; --button-fg: #0e0e14;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e0e14; --panel: #17171f; --text: #ececf2; --muted: #b3b3c0; --faint: #9a9aa8;
+  --rule: #2a2a36; --link: #5fd6f5; --link-hover: #ff8fe6;
+  --soon-bg: #3a1634; --soon-fg: #ffb3ee; --out-bg: #143323; --out-fg: #8fe0b0;
+  --cyan: #4fdcff; --magenta: #ff5fe0; --button-bg: #ececf2; --button-fg: #0e0e14;
+  --shadow: none;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+img, video { max-width: 100%; }
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+h1, h2, h3 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; line-height: 1.15; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; background: var(--panel); padding: 8px 12px; z-index: 10; }
+
+/* Header and footer */
+.site-header { border-bottom: 1px solid var(--rule); }
+.header-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding-top: 18px; padding-bottom: 18px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+.brand-mark { display: flex; width: 48px; height: 48px; border-radius: 12px; background: #0c0c12; align-items: center; justify-content: center; }
+.brand-name { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 20px; }
+.site-nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-weight: 600; font-size: 15px; }
+.site-nav a { color: var(--text); text-decoration: none; }
+.site-nav a:hover { color: var(--link-hover); }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--rule); background: var(--panel); color: var(--text); cursor: pointer; }
+.theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .icon-moon { fill: currentColor; stroke: none; }
+.icon-sun { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .icon-sun { display: block; } :root:not([data-theme="light"]) .icon-moon { display: none; } }
+:root[data-theme="dark"] .icon-sun { display: block; }
+:root[data-theme="dark"] .icon-moon { display: none; }
+.site-footer { border-top: 1px solid var(--rule); margin-top: 48px; }
+.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-top: 24px; padding-bottom: 40px; color: var(--faint); font-size: 14px; }
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+/* Home */
+.hero { padding-top: 56px; padding-bottom: 32px; }
+.hero h1 { margin: 0 0 10px; font-size: clamp(36px, 6vw, 52px); letter-spacing: -0.01em; }
+.lede { margin: 0; max-width: 620px; color: var(--muted); font-size: 18px; }
+.eyebrow { margin: 0 0 14px; font-family: "Space Grotesk", sans-serif; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+.home-grid { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.games { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.updates { flex: 1 1 320px; min-width: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
+.game-row { display: flex; gap: 20px; align-items: center; padding: 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--rule); box-shadow: var(--shadow); }
+.game-icon { width: 96px; height: 96px; border-radius: 22px; object-fit: cover; flex: 0 0 auto; display: block; }
+.game-icon-lg { width: 128px; height: 128px; border-radius: 28px; }
+.game-row-body { min-width: 0; }
+.game-row-body p { margin: 4px 0 6px; color: var(--muted); }
+.game-row-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.game-row-title h3, .game-row-title h1 { margin: 0; }
+.game-row-title h3 { font-size: 22px; }
+.game-row-title h3 a { color: var(--text); text-decoration: none; }
+.links { font-size: 14px; }
+.chip { padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.chip-soon { background: var(--soon-bg); color: var(--soon-fg); }
+.chip-out { background: var(--out-bg); color: var(--out-fg); }
+.teaser { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; border-radius: 14px; background: var(--panel); border: 1px solid var(--rule); }
+.teaser video { width: 270px; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: #000; }
+.teaser-body { flex: 1 1 220px; min-width: 0; }
+.teaser-body h3 { margin: 0 0 10px; font-size: 26px; }
+.teaser-body ul { padding-left: 18px; color: var(--muted); }
+.button { display: inline-block; padding: 12px 18px; border-radius: 10px; background: var(--button-bg); color: var(--button-fg); font-weight: 600; text-decoration: none; }
+.button:hover { color: var(--button-fg); opacity: 0.88; }
+.update { padding-left: 16px; border-left: 3px solid var(--cyan); margin-bottom: 20px; }
+.update:nth-of-type(even) { border-left-color: var(--magenta); }
+.update-meta { margin: 0; font-size: 13px; color: var(--faint); }
+.update-title { margin: 2px 0 4px; font-size: 17px; }
+.update-summary { margin: 0; color: var(--muted); font-size: 15px; }
+.update ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+
+/* Game pages */
+.game-hero { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; padding-top: 48px; padding-bottom: 32px; }
+.game-hero h1 { font-size: clamp(32px, 5vw, 44px); }
+.game-hero .lede { margin-top: 8px; }
+.stores { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.store-btn, .store-soon, .banner-soon { display: inline-block; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.store-btn { background: var(--button-bg); color: var(--button-fg); }
+.store-soon { border: 1px dashed var(--rule); color: var(--muted); }
+.banner-soon { background: var(--soon-bg); color: var(--soon-fg); }
+.game-body { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.game-video { width: 320px; height: auto; aspect-ratio: 9 / 16; border-radius: 18px; background: #000; }
+.features { flex: 1 1 320px; min-width: 0; }
+.features h2, .changelog h2 { margin-top: 0; font-size: 24px; }
+.features ul { padding-left: 20px; font-size: 17px; }
+.features li { margin: 6px 0; }
+.shots { display: flex; gap: 16px; overflow-x: auto; padding-top: 32px; padding-bottom: 8px; }
+.shots img { height: 480px; width: auto; border-radius: 18px; border: 1px solid var(--rule); flex: 0 0 auto; }
+.changelog { max-width: 760px; }
+
+@media (max-width: 560px) {
+  .game-row { align-items: flex-start; }
+  .game-icon { width: 72px; height: 72px; border-radius: 16px; }
+  .teaser video, .game-video { width: 100%; }
+  .shots img { height: 380px; }
+}
