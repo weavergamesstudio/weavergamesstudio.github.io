@@ -60,7 +60,7 @@
   stores:
     google_play:
     app_store:
-  privacy: /privacy/#shard-horizon
+  privacy: /shard-horizon/privacy/
 
 - slug: stickfight
   name: Stickfight

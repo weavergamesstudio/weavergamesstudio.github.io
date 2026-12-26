@@ -3,17 +3,27 @@
 Weaver Games' website, built by GitHub Pages' own Jekyll from `main`: a push
 to `main` is live a minute later, so work goes through a pull request.
 
-## Addresses that must never move
+## Privacy pages
 
-Store listings and the games' Settings link to these:
+Every game has its own policy in its own folder, `/<slug>/privacy/`
+(`/shard-horizon/privacy/`, `/mahjong-retreat/privacy/`), and that is the
+address its Settings button and its store listings use. Each is plain HTML
+that loads nothing from anyone else, and complete on its own: a store
+reviewer reads only that page.
 
-- `/privacy/`: the studio-wide privacy policy, one section per game
-  (`#shard-horizon`, `#mahjong-retreat`). Plain HTML that loads nothing from
-  anyone else. Moved here from the retired `weavergamesstudio/privacy` repo.
-- `/mahjong-retreat/privacy/`: Mahjong Retreat's own policy.
+- **A new game:** copy `shard-horizon/privacy/index.html` to
+  `<slug>/privacy/index.html`, rewrite what the game keeps, connects to and
+  sells, set `privacy: /<slug>/privacy/` in `_data/games.yml`, and add a box
+  for it in `/privacy/`'s "Our games". `tools/check.sh` fails a listed game
+  without one.
+- **`/privacy/`** is the studio-wide policy: what every game shares, and a
+  box per game (`#shard-horizon`, `#mahjong-retreat`) linking its page.
+  Builds and listings from before 2026-12-26 open it, so it never moves.
+  Moved here from the retired `weavergamesstudio/privacy` repo.
 
-Update a policy's date with any change, before the game update that needs it
-ships, and check the store forms (Data safety, App Privacy) still agree.
+These addresses never move once a build or listing uses them. Update a
+policy's date with any change, before the game update that needs it ships,
+and check the store forms (Data safety, App Privacy) still agree.
 
 ## Where things live
 
@@ -42,4 +52,4 @@ tools/check.sh
 ```
 
 builds the site with Jekyll into `_site/` and checks every internal link and
-that both privacy addresses still exist.
+that `/privacy/` and every listed game's `/<slug>/privacy/` exist.
