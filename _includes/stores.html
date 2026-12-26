@@ -1,0 +1,10 @@
+{%- comment -%} Store buttons for include.game, or a Coming soon note while it has no store link. {%- endcomment -%}
+{%- assign g = include.game -%}
+{%- if g.stores.google_play or g.stores.app_store -%}
+<div class="stores">
+  {%- if g.stores.google_play %}<a class="store-btn" href="{{ g.stores.google_play }}">Get it on Google Play</a>{% else %}<span class="store-soon">Google Play · coming soon</span>{% endif -%}
+  {%- if g.stores.app_store %}<a class="store-btn" href="{{ g.stores.app_store }}">Download on the App Store</a>{% else %}<span class="store-soon">App Store · coming soon</span>{% endif -%}
+</div>
+{%- else -%}
+<div class="stores"><span class="banner-soon">Coming soon to Google Play and the App Store</span></div>
+{%- endif -%}

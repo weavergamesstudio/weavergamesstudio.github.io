@@ -1,0 +1,2 @@
+{%- assign g = include.game -%}
+{%- if g.stores.google_play or g.stores.app_store -%}<span class="chip chip-out">Out now</span>{%- else -%}<span class="chip chip-soon">Coming soon</span>{%- endif -%}
