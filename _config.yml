@@ -1,0 +1,9 @@
+# GitHub Pages builds this with its built-in Jekyll on every push to main.
+title: Weaver Games
+description: A small studio making games for Android and iOS.
+url: https://weavergamesstudio.github.io
+contact: weavergamesstudio@pm.me
+markdown: kramdown
+exclude:
+  - README.md
+  - tools/

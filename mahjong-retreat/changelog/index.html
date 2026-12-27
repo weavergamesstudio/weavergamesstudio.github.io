@@ -1,0 +1,10 @@
+---
+layout: game
+game: mahjong-retreat
+title: Mahjong Retreat changelog
+---
+{% assign log = site.data.changelog[page.game] %}
+<section class="wrap changelog" aria-labelledby="c-h">
+  <h2 id="c-h">Changelog</h2>
+  {% for e in log %}{% include update.html e=e full=true %}{% else %}<p>The first release is on its way. Its notes will appear here.</p>{% endfor %}
+</section>

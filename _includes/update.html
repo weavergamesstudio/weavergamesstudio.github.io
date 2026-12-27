@@ -1,0 +1,9 @@
+{%- comment -%} One changelog entry: include.e, and include.game for the home feed's label. {%- endcomment -%}
+<article class="update" id="v{{ include.e.version }}">
+  <p class="update-meta"><time datetime="{{ include.e.date }}">{{ include.e.date | date: "%-d %B %Y" }}</time>{% if include.game %} · {{ include.game.name }}{% endif %} · {{ include.e.kind }}</p>
+  <h3 class="update-title">Version {{ include.e.version }}</h3>
+  <p class="update-summary">{{ include.e.summary }}</p>
+  {%- if include.full %}
+  <ul>{% for i in include.e.items %}<li>{{ i }}</li>{% endfor %}</ul>
+  {%- endif %}
+</article>

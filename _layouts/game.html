@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{%- assign g = site.data.games | where: "slug", page.game | first -%}
+<section class="wrap game-hero">
+  <img class="game-icon game-icon-lg" src="{{ g.icon }}" alt="" width="128" height="128">
+  <div>
+    <div class="game-row-title"><h1>{{ g.name }}</h1>{% include status.html game=g %}</div>
+    <p class="lede">{{ g.pitch }}</p>
+    {% include stores.html game=g %}
+  </div>
+</section>
+{{ content }}

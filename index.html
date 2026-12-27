@@ -1,7 +1,50 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Weaver Games Studio</title>
-<style>body{font:17px/1.6 Georgia,serif;color:#2a2420;background:#f6f1e7;margin:0}main{max-width:680px;margin:0 auto;padding:48px 24px}a{color:#7b2d26}</style></head>
-<body><main><h1>Weaver Games Studio</h1>
-<p><strong>Mahjong Retreat</strong>: <a href="mahjong-retreat/privacy/">Privacy Policy</a></p>
-</main></body></html>
+---
+layout: default
+---
+<section class="wrap hero">
+  <h1>Weaver Games</h1>
+  <p class="lede">A small studio making games for Android and iOS.</p>
+</section>
+
+<div class="wrap home-grid">
+  <section id="games" class="games" aria-labelledby="games-h">
+    <h2 id="games-h" class="eyebrow">Games</h2>
+    {% for g in site.data.games %}{% if g.listed %}
+    <article class="game-row">
+      <a href="/{{ g.slug }}/" class="game-icon-link"><img class="game-icon" src="{{ g.icon }}" alt="{{ g.name }} icon" width="96" height="96"></a>
+      <div class="game-row-body">
+        <div class="game-row-title">
+          <h3><a href="/{{ g.slug }}/">{{ g.name }}</a></h3>
+          {% include status.html game=g %}
+        </div>
+        <p>{{ g.pitch }}</p>
+        <p class="links"><a href="/{{ g.slug }}/">Features</a> · <a href="/{{ g.slug }}/changelog/">Changelog</a> · <a href="{{ g.privacy }}">Privacy</a></p>
+      </div>
+    </article>
+    {% endif %}{% endfor %}
+
+    {% for g in site.data.games %}{% if g.listed and g.video %}
+    <article class="teaser">
+      <video controls playsinline preload="none" poster="{{ g.poster }}" width="360" height="640">
+        <source src="{{ g.video }}" type="video/mp4">
+      </video>
+      <div class="teaser-body">
+        <p class="eyebrow">{% if g.slug == "shard-horizon" %}Trailer{% else %}Teaser{% endif %}</p>
+        <h3>{{ g.name }}</h3>
+        <ul>{% for f in g.features limit: 4 %}<li>{{ f }}</li>{% endfor %}</ul>
+        <a class="button" href="/{{ g.slug }}/">See all features</a>
+      </div>
+    </article>
+    {% endif %}{% endfor %}
+  </section>
+
+  <aside id="updates" class="updates" aria-labelledby="updates-h">
+    <h2 id="updates-h" class="eyebrow">Latest updates</h2>
+    {% assign shown = 0 %}
+    {% for g in site.data.games %}{% if g.listed %}
+      {% assign log = site.data.changelog[g.slug] %}
+      {% for e in log limit: 2 %}{% include update.html e=e game=g %}{% assign shown = shown | plus: 1 %}{% endfor %}
+    {% endif %}{% endfor %}
+    {% if shown == 0 %}<p>No updates yet.</p>{% endif %}
+  </aside>
+</div>

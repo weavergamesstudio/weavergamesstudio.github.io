@@ -1,0 +1,41 @@
+# Newest first. Written for players from studio/release-notes/ in the game
+# repo; tester-only notes (installing, free test store) stay there.
+- version: 0.8.1
+  date: 2026-12-01
+  kind: Tester build
+  summary: A store, two new ships and a reworked Orbiter fight.
+  items:
+    - "New ships: MANTA and CALIPER, each on its own hull, with their own liveries."
+    - "A store on the main menu, and a LIVERY sheet in the hangar."
+    - "Ashfall Ridge's Orbiter now strikes with a burning beam from orbit, with chasing missiles alongside."
+    - "Levels pay about 2.5 times more, with retuned rig prices and late bosses."
+    - "Fixes for the level 5 carrier on Nightmare, the weather's lighting, and stalled seeker rockets."
+- version: 0.8.0
+  date: 2026-11-29
+  kind: Tester build
+  summary: The whole of planet one, rebuilt ships and new tacticals.
+  items:
+    - "Verdant Hollow, level 4: a jungle valley, the Seeker gunship and a tunnel-boring machine boss."
+    - "Tideglass Reach, level 5: open sea, boats, islands and a three-stage carrier that sinks when you break it."
+    - "Levels 1 to 3 rebuilt, with the new Obsidian Gunship and Orbiter bosses."
+    - "The Lancer, Gull, Barge and Lance rebuilt, and a loadout screen for weapons, rigs and tacticals."
+    - "New tacticals: MEND, BLINK and GRAVITY WELL."
+    - "Each difficulty has its own lighting, and harder tiers add enemies."
+- version: 0.5.0
+  date: 2026-10-29
+  kind: Tester build
+  summary: Frostline Hold, and the first sound in the game.
+  items:
+    - "Frostline Hold, level 3: snow, ice, a whiteout, and the traverse train boss."
+    - "Music for every screen and level, boss music that builds with the fight, and about 90 sound effects."
+    - "Haptics, and a level that shakes on the music's drops."
+    - "A launch dive into each level, and the studio logo sting."
+- version: 0.1.0
+  date: 2026-10-01
+  kind: Tester build
+  summary: The first tester build.
+  items:
+    - "Outpost Alpha and Ashfall Ridge, each with a multi-stage boss."
+    - "Four airframes: LANCER, GULL, BARGE and LANCE."
+    - "The hangar: upgrades, six rigs and PROTOCOLS."
+    - "PURGE, AEGIS and OVERDRIVE."
