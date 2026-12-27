@@ -20,6 +20,11 @@ reviewer reads only that page.
   box per game (`#shard-horizon`, `#mahjong-retreat`) linking its page.
   Builds and listings from before 2026-12-26 open it, so it never moves.
   Moved here from the retired `weavergamesstudio/privacy` repo.
+  That repo was a project site, which takes `/privacy/` over from this
+  site while its Pages is on: it was unpublished, with its source set to
+  None, on 2026-12-27. If `/privacy/` ever shows GitHub's "Site not found",
+  another repo is claiming the path; turn its Pages off, then rebuild this
+  site with a push to `main`.
 
 These addresses never move once a build or listing uses them. Update a
 policy's date with any change, before the game update that needs it ships,
